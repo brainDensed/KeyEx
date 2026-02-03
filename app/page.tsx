@@ -13,13 +13,11 @@ export default function Home() {
   const [bobSharedSecret, setBobSharedSecret] = useState<string | null>(null);
 
   function derivedSharedSecret() {
-    if(aliceKeyPair && bobKeyPair) {
+    if (aliceKeyPair && bobKeyPair) {
       derivedSecretToBase64(bobKeyPair.keyPair.publicKey, aliceKeyPair.keyPair.privateKey).then((secret) => {
-        console.log("Alice derived secret key:", secret);
         setAliceSharedSecret(secret);
       });
       derivedSecretToBase64(aliceKeyPair.keyPair.publicKey, bobKeyPair.keyPair.privateKey).then((secret) => {
-        console.log("Bob derived secret key:", secret);
         setBobSharedSecret(secret);
       });
     }
@@ -29,15 +27,14 @@ export default function Home() {
     derivedSharedSecret();
   }, [aliceKeyPair, bobKeyPair]);
 
-  aliceKeyPair?.publicKey && bufferToBase64(aliceKeyPair.publicKey).then((base64) => console.log("Alice's Public Key:", base64));
-  bobKeyPair?.publicKey && bufferToBase64(bobKeyPair.publicKey).then((base64) => console.log("Bob's Public Key:", base64));
-  console.log("Alice's Shared Secret:", aliceSharedSecret);
-  console.log("Bob's Shared Secret:", bobSharedSecret);
-  console.log("Shared secrets match:", aliceSharedSecret && bobSharedSecret && aliceSharedSecret === bobSharedSecret);
   return (
-    <div>
-      <AliceScreen  keyPair={bobKeyPair} setKeyPair={setAliceKeyPair} />
-      <BobScreen keyPair={aliceKeyPair} setKeyPair={setBobKeyPair} />
+    <div className="flex min-h-screen bg-gray-50 dark:bg-gray-950 dark:text-white">
+      <div className="w-1/2 p-10 border-r border-gray-200 dark:border-gray-800 flex justify-center items-start pt-20">
+        <AliceScreen ownKeyPair={aliceKeyPair} setKeyPair={setAliceKeyPair} sharedSecret={aliceSharedSecret} />
+      </div>
+      <div className="w-1/2 p-10 flex justify-center items-start pt-20">
+        <BobScreen ownKeyPair={bobKeyPair} setKeyPair={setBobKeyPair} sharedSecret={bobSharedSecret} />
+      </div>
     </div>
   );
 }

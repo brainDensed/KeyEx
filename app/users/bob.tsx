@@ -1,8 +1,11 @@
 import { UserScreenProps } from "@/types";
 import Screen from "../ui/screen";
 
-export function BobScreen({ keyPair, setKeyPair }: UserScreenProps) {
+export function BobScreen({ ownKeyPair, setKeyPair, sharedSecret }: UserScreenProps) {
   return (
-    <Screen keyPair={keyPair} setKeyPair={setKeyPair} />
+    <div className="flex flex-col items-center">
+      <h2 className="mb-4 text-xl font-bold">Bob</h2>
+      <Screen ownKeyPair={ownKeyPair} setKeyPair={setKeyPair} sharedSecret={sharedSecret} />
+    </div>
   );
 }

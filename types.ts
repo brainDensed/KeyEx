@@ -5,6 +5,7 @@ export type keyPairType = {
 }
 
 export interface UserScreenProps {
-  keyPair: keyPairType | null;
+  ownKeyPair: keyPairType | null;
   setKeyPair: (keyPair: keyPairType | null) => void;
+  sharedSecret: string | null;
 }
